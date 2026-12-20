@@ -8,6 +8,7 @@ import { networks, payments } from "bitcoinjs-lib";
 import ECPairFactory from "ecpair";
 import * as ecc from "tiny-secp256k1";
 import bs58check from 'bs58check'
+import { deriveNanoAddress } from "../../lib/nano.mjs";
 import ImportPasskey from "./ImportPasskey";
 import ExportWallet from "./ExportWallet";
 import WalletModal from "./WalletModal";
@@ -72,10 +73,13 @@ export default function WalletConnection() {
                 Buffer.concat([Buffer.from([0xEF]), keyPair.privateKey!])
             );
 
-            console.log("Generated Testnet BTC Address:", btcAddress);
+            const nanoAddress = deriveNanoAddress(privateKeyHex);
 
-            setWalletAddress({ eth: ethWallet.address, btc: btcAddress ?? null });
-            setPrivateKey({ eth: privateKeyHex, btc: btcPrivateKeyWIF });
+            console.log("Generated Testnet BTC Address:", btcAddress);
+            console.log("Generated Nano Address:", nanoAddress);
+
+            setWalletAddress({ eth: ethWallet.address, btc: btcAddress ?? null, nano: nanoAddress });
+            setPrivateKey({ eth: privateKeyHex, btc: btcPrivateKeyWIF, nano: privateKeyHex });
 
         } catch (error) {
             console.error("Error generating wallets from passkey:", error);

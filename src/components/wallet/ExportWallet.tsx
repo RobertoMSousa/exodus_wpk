@@ -26,6 +26,11 @@ export default function ExportWallet() {
                             🔑 BTC Private Key (WIF): <span>{privateKey.btc}</span>
                         </p>
                     )}
+                    {privateKey.nano && (
+                        <p className={styles.privateKey}>
+                            🔑 XNO Private Key (seed): <span>{privateKey.nano}</span>
+                        </p>
+                    )}
                 </div>
             )}
 
