@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ethers } from "ethers";
 import styles from "./WalletBalance.module.css";
 
-export default function WalletBalance({ walletAddress }: { walletAddress: { eth: string | null; btc: string | null } }) {
+export default function WalletBalance({ walletAddress }: { walletAddress: { eth: string | null; btc: string | null; nano: string | null } }) {
     const [walletBalance, setWalletBalance] = useState<{ eth: string | null; btc: string | null }>({
         eth: null,
         btc: null,
@@ -48,6 +48,12 @@ export default function WalletBalance({ walletAddress }: { walletAddress: { eth:
         <p className={styles.walletBalance}>
             ✅ ETH (Sepolia) Wallet: {walletAddress.eth} ({walletBalance.eth} ETH)<br />
             ✅ BTC (Testnet) Wallet: {walletAddress.btc} ({walletBalance.btc} BTC)
+            {walletAddress.nano && (
+                <>
+                    <br />
+                    ✅ XNO (Nano) Wallet: {walletAddress.nano}
+                </>
+            )}
         </p>
     );
 }
